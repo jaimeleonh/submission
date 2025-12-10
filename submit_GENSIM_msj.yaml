@@ -1,0 +1,32 @@
+Common:
+  mode: 4STEPS
+  name: gensim_msj
+
+  tasks:
+    - chain_m70LSP_dm8_500k
+
+  version: 151Xv0
+  output_dir_base: /eos/home-j/jleonhol/samples/scouting/msj  # FIXME
+  ncpu: 4
+  max_memory: 7000
+  output_file_name: inputs151X.root
+
+Configuration:
+  - mode: LHE
+    cmssw_config: step0.py
+  - mode: FEVTDEBUG
+    cmssw_config: step1.py
+  - mode: FEVTDEBUGHLT
+    cmssw_config: step2.py
+  - mode: INFP
+    cmssw_config: /afs/cern.ch/work/j/jleonhol/private/l1scouting/msj/CMSSW_15_1_0_pre4/src/FastPUPPI/NtupleProducer/python/runInputs151X.py
+
+chain_m70LSP_dm8_500k:
+  input_files:
+    - file:/eos/cms/store/cmst3/group/softJets/common/LHEfiles/chain_m70LSP_dm8_500k.lhe
+  crab: False
+  splitting_mode: event_ranges
+  splitting_granularity: 10 # was 250
+  job_flavor: workday
+  max_events: 100
+
